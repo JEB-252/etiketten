@@ -27,6 +27,8 @@ button:hover{border-color:currentColor}button:disabled{opacity:.5;cursor:default
 :focus-visible{outline:3px solid var(--senf);outline-offset:2px}
 input,select,textarea{display:block;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--soft);border-radius:6px;background:var(--field);font-size:16px}
 textarea{resize:vertical}
+/* iPhone: Datumsfelder ragen sonst über ihre Breite hinaus ins Nachbarfeld */
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%}input::-webkit-date-and-time-value{text-align:left;margin:0}
 input[type=checkbox]{display:inline-block;width:22px;min-height:22px;height:22px;margin:0;flex:none;accent-color:var(--red)}
 header input,header button{background:#fff;color:#241313;color-scheme:light;border-color:#fff}
 .go{background:var(--senf);color:#241313;border-color:var(--senf);font-weight:600}
@@ -37,7 +39,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-block:28p
 .p .top{display:flex;gap:12px;justify-content:space-between;align-items:start}
 .p .top p{color:var(--soft);font-size:15px}
 .p .ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-top:12px}
-.fld{display:flex;gap:8px;flex:1 1 100%;align-items:end}.p .ctl label{font-size:14px;font-weight:500}.fld .ld{flex:1 1 150px;max-width:210px}.fld .lt{flex:0 0 72px}.fld .lm{flex:1 1 90px;max-width:150px}.fld input{padding-inline:8px}.fld input:disabled{opacity:.45}
+.fld{display:flex;gap:8px;flex:1 1 100%;align-items:end}.p .ctl label{font-size:14px;font-weight:500}.fld .ld{flex:1 1 150px;max-width:210px}.fld .lt{flex:0 0 72px}.fld .lm{flex:1 1 90px;max-width:150px}.fld label{min-width:0}.fld .ld{overflow:hidden}.fld input{padding-inline:8px}.fld input:disabled{opacity:.45}
 .q{display:flex;flex-wrap:wrap;gap:6px}
 .q input{width:62px;text-align:center;font-weight:600}
 .q button{min-width:44px;padding-inline:10px}
@@ -74,9 +76,10 @@ form label{font-weight:500}form small{display:block;font-size:14px;font-weight:4
  header .w{padding-block:14px;gap:10px}header h1{font-size:30px}header .r{width:100%;flex-wrap:nowrap}header .r label{flex:1}
  main{padding-block:18px 24px}#sicht{display:block}body:not(.vor) #vor,body.vor main>section:first-child{display:none}
  .p{padding:14px 0}.p h3{font-size:21px}.p .top{align-items:center}.p .top button{border:0;background:none;padding:0 0 0 8px;color:var(--link);text-decoration:underline}
- .p .ctl{gap:10px;margin-top:8px}.fld .ld,.fld .lm{max-width:none}.q{flex:1 1 100%}.p .q input{width:52px;padding-inline:4px}.p .pre{flex:1}.p .pre button{flex:1;padding-inline:4px}
+ .p .ctl{gap:10px;margin-top:8px}.fld{gap:12px}.fld .ld,.fld .lm{max-width:none}.fld .lt{flex-basis:64px}.q{flex:1 1 100%}.p .q input{width:52px;padding-inline:4px}.p .pre{flex:1}.p .pre button{flex:1;padding-inline:4px}
  footer .t{flex:1 1 100%}footer strong{font-size:20px}footer .t span{font-size:13px}footer button{flex:1;padding-inline:8px}
 }
+@media(max-width:359px){.fld{flex-wrap:wrap}.fld .ld{flex-basis:100%}}
 [hidden]{display:none!important}
 .nd #neu,.nd [data-a=edit],.nd .pflege{display:none!important}
 #druck{display:none}
@@ -150,7 +153,7 @@ window.PRODUKTE=[
 {"id": "minutensteak-rio", "pos": 7, "name": "Minutensteak", "sorte": "„Rio Grande“", "menge": "4 Stück", "text": "", "zutaten": "Schweinefleisch, Kochsalz, Dextrose, Hefeextrakt, Maltodextrin, Pfeffer, Gewürze und Kräuter, Geschmacksverstärker, Paprika, Gewürzextrakte, Aroma, Trennmittel, Rapsöl", "allergene": "", "tage": 10, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "t"},
 {"id": "minutensteak-kraeuter", "pos": 8, "name": "Minutensteaks", "sorte": "„Kräuter“", "menge": "4 Stück", "text": "", "zutaten": "Schweinefleisch, Rapsöl, Kräuter der Provence, Salz", "allergene": "", "tage": 10, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "t"},
 {"id": "haehnchenbrust-magic", "pos": 9, "name": "Hähnchenbrust Magic", "sorte": "", "menge": "5 Stück", "text": "", "zutaten": "Hähnchenbrust, Rapsfett gehärtet, Gewürze, Speisesalz, Rapsöl, Würze, Curry, Zucker, Gewürzextrakte\nKann Spuren von Gluten enthalten", "allergene": "", "tage": 10, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "t"},
-{"id": "haehnchenspiesse-magic", "pos": 10, "name": "Hähnchenspieße Magic", "sorte": "", "menge": "5 Stück", "text": "", "zutaten": "Hähnchenbrust, Rapsfett gehärtet, Gewürze, Speisesalz, Rapsöl, Würze, Curry, Zucker, Gewürzextrakte\nKann Spuren von Gluten enthalten", "allergene": "", "tage": 8, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "t"},
+{"id": "haehnchenspiesse-magic", "pos": 10, "name": "Hähnchenspieße Magic", "sorte": "", "menge": "5 Stück", "text": "", "zutaten": "Hähnchenbrust, Rapsfett gehärtet, Gewürze, Speisesalz, Rapsöl, Würze, Curry, Zucker, Gewürzextrakte\nKann Spuren von Gluten enthalten", "allergene": "", "tage": 10, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "t"},
 {"id": "haehnchenbrust-rio", "pos": 10.5, "name": "Hähnchenbrust", "sorte": "„Rio Grande“", "menge": "5 Stück", "text": "", "zutaten": "Hähnchenbrust, Kochsalz, Dextrose, Hefeextrakt, Maltodextrin, Pfeffer, Gewürze und Kräuter, Geschmacksverstärker, Paprika, Gewürzextrakte, Aroma, Trennmittel, Rapsöl", "allergene": "", "tage": 10, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "t"},
 {"id": "rostbratwurst", "pos": 11, "name": "Rostbratwurst", "sorte": "", "menge": "5 Stück", "text": "gebrüht", "zutaten": "Schweinefleisch, Speck, Trinkwasser, Speisesalz, Gewürze (enthält Senf, Sellerie), Würze, Dextrose, Säureregulatoren: Natriumacetate, Natriumcitrate; Glukosesirup, Stabilisatoren: Diphosphate, Triphosphate; Säuerungsmittel: Citronensäure, Ascorbinsäure; natürliches Zitronenaroma, natürliches Pfefferaroma\nIm Schweinedarm\nKann Spuren von Milcherzeugnissen enthalten", "allergene": "Senf, Sellerie", "tage": 14, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "t"},
 {"id": "mini-rostbratwurst", "pos": 12, "name": "Mini-Rostbratwurst", "sorte": "", "menge": "10 Stück", "text": "gebrüht", "zutaten": "Schweinefleisch, Speck, Trinkwasser, Speisesalz, Gewürze (enthält Senf, Sellerie), Würze, Dextrose, Säureregulatoren: Natriumacetate, Natriumcitrate; Glukosesirup, Stabilisatoren: Diphosphate, Triphosphate; Säuerungsmittel: Citronensäure, Ascorbinsäure; natürliches Zitronenaroma, natürliches Pfefferaroma\nIm Schweinedarm\nKann Spuren von Milcherzeugnissen enthalten", "allergene": "Senf, Sellerie", "tage": 14, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "t"},
@@ -595,7 +598,8 @@ if(ls.get('produkte')&&(ls.get('stand')||0)<7)ls.set('produkte',ls.get('produkte
 // MUSTER bei allen vorhandenen Produkten entfernt (30.12.2026)
 if(ls.get('produkte')&&(ls.get('stand')||0)<8)ls.set('produkte',ls.get('produkte').map(p=>({...p,muster:false,frage:''})));
 if(ls.get('produkte')&&(ls.get('stand')||0)<9)ls.set('produkte',ls.get('produkte').map(p=>p.id==='sauerkraut'&&p.tage===21&&p.einheit!=='m'?{...p,tage:6,einheit:'m'}:p));
-ls.set('stand',9);
+if(ls.get('produkte')&&(ls.get('stand')||0)<10)ls.set('produkte',ls.get('produkte').map(p=>p.id==='haehnchenspiesse-magic'&&p.tage===8&&p.einheit!=='m'?{...p,tage:10}:p));
+ls.set('stand',10);
 // offene Fragen kommen immer aus der aktuellen Produktliste, geklärte verschwinden so auch bei gespeicherten Produkten
 let prod=(!NUR_DRUCK&&ls.get('produkte')||START).map(p=>{const s=START.find(q=>q.id===p.id);return sauber(s?{...p,frage:s.frage}:p,p.id)}), ein=Object.assign({firma:FIRMA,dx:0,dy:0},ls.get('einstellungen'));if(NUR_DRUCK)ein.firma=FIRMA;
 let qty={}, own={}, ownT={}, ownM={}, made='', madeOwn=false, start=0, rahmen=false, edId=null;
