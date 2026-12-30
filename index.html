@@ -162,7 +162,7 @@ window.PRODUKTE=[
 {"id": "currywurst-glas", "pos": 18, "name": "Currywurst im Glas", "sorte": "", "menge": "500 ml", "text": "Bratwurst gebrüht", "zutaten": "86 % Schweinefleisch, Speck, Trinkwasser, Speisesalz, Gewürze (enthält Senf, Sellerie), Würze, Dextrose, Säureregulatoren: Natriumacetate, Natriumcitrate; Glukosesirup, Stabilisatoren: Diphosphate, Triphosphate; Säuerungsmittel: Citronensäure, Ascorbinsäure; natürliches Zitronenaroma, natürliches Pfefferaroma\nIm Schweinedarm\nCurrysoße: Tomaten passiert (Salz, Säuerungsmittel: Citronensäure), Tomatensaft 30 %, Wasser, Zucker, Dextrose, modifizierte Maisstärke, Karamellzuckersirup, Branntweinessig, Gewürze, Speisesalz 1,8 %, Curry, Verdickungsmittel: Guarkernmehl\nKann Spuren von Milcherzeugnissen enthalten", "allergene": "Senf, Sellerie", "tage": 6, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "m"},
 {"id": "gulaschsuppe", "pos": 19, "name": "Gulaschsuppe", "sorte": "", "menge": "500 ml", "text": "", "zutaten": "Schweinefleisch, Rindfleisch, Trinkwasser, Speisesalz, Zwiebeln, Knoblauch, Paprika, Möhren, Gewürze (enthält Senf, Sellerie), passierte Tomaten (Salz, Säuerungsmittel: Citronensäure) und Tomatenmark", "allergene": "Senf, Sellerie", "tage": 6, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "m"},
 {"id": "ajvar-suppe", "pos": 20, "name": "Ajvar-Suppe", "sorte": "", "menge": "500 ml", "text": "", "zutaten": "Hackfleisch vom Schwein, Kartoffeln, Möhren, Zwiebeln, Paprika rot, Auberginen, Sonnenblumenöl, Rapsöl, Zucker, Branntweinessig, Speisesalz, Pfeffer, Paprikapulver mild, Knoblauch, Chiliextrakt, Tomaten, Säureregulator: Citronensäure, Tomatenmark, Käse (pasteurisierte Milch), Butter, Süßmolkenpulver, Schmelzsalze: Polyphosphate, Natriumphosphate\nKann Spuren von Schalenfrüchten und Senf enthalten", "allergene": "Käse, Milch, Butter, Süßmolkenpulver", "tage": 6, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "m"},
-{"id": "sauerkraut", "pos": 21, "name": "Sauerkraut", "sorte": "", "menge": "500 g", "text": "", "zutaten": "Weißkohl, Salz und Dill", "allergene": "", "tage": 21, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "t"}
+{"id": "sauerkraut", "pos": 21, "name": "Sauerkraut", "sorte": "", "menge": "500 g", "text": "", "zutaten": "Weißkohl, Salz und Dill", "allergene": "", "tage": 6, "art": "mhd", "lager": "", "frage": "", "muster": false, "einheit": "m"}
 ];
 </script>
 <script>// Schriften fuer die Etiketten, auf lateinische Zeichen verkleinert (base64).
@@ -594,7 +594,8 @@ if(ls.get('produkte')&&(ls.get('stand')||0)<6){const a=ls.get('produkte').map(p=
 if(ls.get('produkte')&&(ls.get('stand')||0)<7)ls.set('produkte',ls.get('produkte').map(p=>{const s=p.id==='haehnchenbrust-rio'&&START.find(q=>q.id===p.id);return s?{...p,menge:p.menge||s.menge,...(p.tage==null?{tage:s.tage,einheit:s.einheit}:{})}:p}));
 // MUSTER bei allen vorhandenen Produkten entfernt (30.12.2026)
 if(ls.get('produkte')&&(ls.get('stand')||0)<8)ls.set('produkte',ls.get('produkte').map(p=>({...p,muster:false,frage:''})));
-ls.set('stand',8);
+if(ls.get('produkte')&&(ls.get('stand')||0)<9)ls.set('produkte',ls.get('produkte').map(p=>p.id==='sauerkraut'&&p.tage===21&&p.einheit!=='m'?{...p,tage:6,einheit:'m'}:p));
+ls.set('stand',9);
 // offene Fragen kommen immer aus der aktuellen Produktliste, geklärte verschwinden so auch bei gespeicherten Produkten
 let prod=(!NUR_DRUCK&&ls.get('produkte')||START).map(p=>{const s=START.find(q=>q.id===p.id);return sauber(s?{...p,frage:s.frage}:p,p.id)}), ein=Object.assign({firma:FIRMA,dx:0,dy:0},ls.get('einstellungen'));if(NUR_DRUCK)ein.firma=FIRMA;
 let qty={}, own={}, ownT={}, ownM={}, made='', madeOwn=false, start=0, rahmen=false, edId=null;
